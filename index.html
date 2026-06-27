@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- ========================================================================= -->
+    <!-- ANTI-PARPADEO: decide AL INSTANTE qué página mostrar según la URL,        -->
+    <!-- antes de que se descargue/ejecute ningún .js, para que al refrescar      -->
+    <!-- estando en un anime, episodio o el directorio NO se vea primero Inicio.  -->
+    <!-- ========================================================================= -->
+    <script>
+        (function () {
+            var path = window.location.pathname;
+            var page = 'home';
+            if (path.indexOf('/anime/') === 0) page = 'detalles';
+            else if (path.indexOf('/ver/') === 0) page = 'reproductor';
+            else if (path === '/directorio') page = 'directorio';
+            else if (path === '/terms') page = 'terms';
+            else if (path === '/privacy') page = 'privacy';
+            else if (path === '/dmca') page = 'dmca';
+            document.documentElement.setAttribute('data-current-page', page);
+        })();
+    </script>
+    <style>
+        [id^="page-"] { display: none !important; }
+        html[data-current-page="home"]        #page-home,
+        html[data-current-page="directorio"]  #page-directorio,
+        html[data-current-page="detalles"]    #page-detalles,
+        html[data-current-page="reproductor"] #page-reproductor,
+        html[data-current-page="terms"]       #page-terms,
+        html[data-current-page="privacy"]     #page-privacy,
+        html[data-current-page="dmca"]        #page-dmca {
+            display: block !important;
+        }
+    </style>
+    <!-- ========================================================================= -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeLatinox - Ver Anime Online Sub Español HD</title>
+    <meta name="description" content="Mira tus animes favoritos online gratis en HD, sub español y audio latino. Catálogo actualizado con los últimos estrenos y clásicos sin registro.">
+    <meta property="og:title" content="AnimeLatinox - Ver Anime Online Sub Español HD">
+    <meta property="og:description" content="Mira tus animes favoritos online gratis en HD, sub español y audio latino. Catálogo actualizado con los últimos estrenos y clásicos sin registro.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- ========================================================================= -->
+    <!-- ESTAS LÍNEAS LE DICEN A GOOGLE Y NAVEGADORES QUE MUESTREN TU ICONO (FAVICON) -->
+    <!-- ========================================================================= -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co/Q7HkmT0b/In-Shot-20260613-001406115.jpg">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/Q7HkmT0b/In-Shot-20260613-001406115.jpg">
+    <!-- ========================================================================= -->
+
+    <!-- Preconexiones para acelerar la primera carga de recursos externos -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://raw.githubusercontent.com">
+    <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="/js/config.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <!-- Barra de Carga de Navegación Estilo Chrome -->
+    <div id="loading-bar"></div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="bg-dark-800/95 backdrop-blur-md border-b border-dark-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            
+            <!-- Logo con SVG Personalizado - Fix de no-deformación con w-11 h-11 y min-w/min-h estricto -->
+            <button onclick="showPage('home')" class="flex items-center gap-3 group shrink-0 text-left bg-transparent border-none outline-none focus:outline-none cursor-pointer">
+                <div class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl overflow-hidden flex items-center justify-center shadow-[0_0_15px_rgba(26,115,232,0.4)] border border-brand-accent/50 bg-dark-900 shrink-0 aspect-square">
+                    <svg class="w-7 h-7 min-w-[28px] min-h-[28px] text-brand-accent group-hover:scale-110 transition-transform duration-300 aspect-square shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="100%" stop-color="#1a73e8" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M25 15 V85" stroke="url(#logoGrad)" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M28 50 L75 15" stroke="url(#logoGrad)" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M42 42 L72 75" stroke="url(#logoGrad)" stroke-width="12" stroke-linecap="round"/>
+                        <polygon points="68,66 84,75 68,84" fill="#38bdf8" />
+                    </svg>
+                </div>
+                <span class="text-xl sm:text-2xl font-extrabold tracking-wider bg-gradient-to-r from-white via-gray-100 to-brand-accent bg-clip-text text-transparent">
+                    ANIME<span class="text-brand-accent">LATINOX</span>
+                </span>
+            </button>
+
+            <!-- Menu de Navegación Desktop -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-gray-300">
+                <button onclick="showPage('home')" class="px-4 py-2 rounded-lg hover:text-white hover:bg-dark-700 transition cursor-pointer">Inicio</button>
+                <button onclick="showPage('directorio')" class="px-4 py-2 rounded-lg hover:text-white hover:bg-dark-700 transition cursor-pointer">Directorio Anime</button>
+                <button onclick="toggleGenreDropdown()" class="relative px-4 py-2 rounded-lg hover:text-white hover:bg-dark-700 transition flex items-center gap-1.5 cursor-pointer">
+                    Géneros <i class="fa-solid fa-chevron-down text-xs"></i>
+                    <!-- Dropdown de Géneros completo (Se llena dinámicamente vía JS) -->
+                    <div id="genreDropdown" class="hidden absolute top-full left-0 mt-2 w-96 bg-dark-800 border border-dark-700 rounded-xl shadow-2xl p-3 grid grid-cols-2 gap-1 z-50 text-left max-h-[450px] overflow-y-auto">
+                        <!-- Llenado de forma interactiva en la inicialización de la página -->
+                    </div>
+                </button>
+            </nav>
+
+            <!-- Botón Menú Móvil -->
+            <div class="flex items-center gap-3 shrink-0">
+                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-lg bg-dark-900 border border-dark-700 flex items-center justify-center text-gray-300">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil simplificado -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dark-800 border-t border-dark-700 px-4 py-4 space-y-3">
+            <div class="grid grid-cols-2 gap-2 text-center text-sm">
+                <button onclick="showPage('home')" class="py-2.5 rounded-lg bg-dark-900 text-gray-300 hover:text-white cursor-pointer w-full text-center">Inicio</button>
+                <button onclick="showPage('directorio')" class="py-2.5 rounded-lg bg-dark-900 text-gray-300 hover:text-white cursor-pointer w-full text-center">Directorio</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ================= INICIO / HOME PAGE ================= -->
+        <div id="page-home" class="space-y-10">
+            
+            <!-- HERO SLIDER / DESTACADOS -->
+            <section class="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[16/9] md:aspect-[21/9] shadow-2xl group bg-dark-800">
+                <!-- Imagen de fondo con degradados (se completa solo cuando llegan datos reales) -->
+                <div class="absolute inset-0 bg-cover bg-center transition duration-700 transform group-hover:scale-105" id="heroImage"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-dark-900 via-dark-900/40 to-transparent"></div>
+
+                <!-- Loader de marca: se muestra mientras se obtienen los animes destacados.
+                     Evita que aparezca contenido de ejemplo ("Demon Slayer" + foto genérica)
+                     antes de que llegue la info real. -->
+                <div id="heroSkeleton" class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-dark-900 z-10">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-[0_0_15px_rgba(26,115,232,0.4)] border border-brand-accent/50 bg-dark-900 animate-pulse">
+                        <svg class="w-9 h-9 text-brand-accent" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="heroLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38bdf8" />
+                                    <stop offset="100%" stop-color="#1a73e8" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M25 15 V85" stroke="url(#heroLogoGrad)" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M28 50 L75 15" stroke="url(#heroLogoGrad)" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M42 42 L72 75" stroke="url(#heroLogoGrad)" stroke-width="12" stroke-linecap="round"/>
+                            <polygon points="68,66 84,75 68,84" fill="#38bdf8" />
+                        </svg>
+                    </div>
+                    <div class="skeleton h-3 w-32 sm:w-48 rounded"></div>
+                </div>
+                
+                <!-- Contenido del Slider (oculto hasta que carguen los datos reales) -->
+                <div id="heroContent" class="hidden absolute inset-x-0 bottom-0 p-6 sm:p-10 flex flex-col justify-end max-w-2xl h-full">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-brand-accent/20 text-brand-accent text-xs font-bold px-3 py-1 rounded-full border border-brand-accent/40 uppercase tracking-widest">Recomendado</span>
+                        <span class="bg-white/10 backdrop-blur-md text-white text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-400"></i> 4.9</span>
+                    </div>
+                    <h2 id="heroTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-3 drop-shadow"></h2>
+                    <p id="heroDesc" class="text-sm sm:text-base text-gray-300 mb-6 line-clamp-2 sm:line-clamp-3"></p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="heroPlayBtn" class="bg-brand-accent hover:bg-brand-accent/90 text-white font-bold px-6 py-3 rounded-xl flex items-center gap-2.5 transition transform active:scale-95 shadow-lg shadow-brand-accent/30 text-sm sm:text-base cursor-pointer">
+                            <i class="fa-solid fa-circle-info"></i> Ver Ficha y Episodios
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controles del Slider -->
+                <div class="absolute right-6 bottom-6 flex items-center gap-2 z-10">
+                    <button onclick="prevHero()" class="w-10 h-10 rounded-full bg-dark-900/80 hover:bg-brand-accent border border-white/10 text-white flex items-center justify-center transition backdrop-blur-sm cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextHero()" class="w-10 h-10 rounded-full bg-dark-900/80 hover:bg-brand-accent border border-white/10 text-white flex items-center justify-center transition backdrop-blur-sm cursor-pointer">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- CONTENIDO PRINCIPAL: DOS COLUMNAS -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                
+                <!-- COLUMNA IZQUIERDA: ÚLTIMAS ACTUALIZACIONES -->
+                <div class="lg:col-span-3 space-y-8">
+                    
+                    <div class="flex items-center justify-between border-b border-dark-700 pb-3">
+                        <h3 class="text-xl sm:text-2xl font-bold flex items-center gap-3 text-white">
+                            <span class="w-2.5 h-6 bg-brand-accent rounded"></span>
+                            Últimos Episodios en Emisión
+                        </h3>
+                        <span class="text-xs text-brand-accent font-semibold flex items-center gap-1.5 uppercase tracking-wider">
+                            <span class="relative flex h-2 w-2">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                            </span>
+                            En Emisión
+                        </span>
+                    </div>
+
+                    <!-- Cuadrícula de Episodios Rápidos (Limitada a exactamente 20 elementos) -->
+                    <div id="episodesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                        <!-- Skeleton Loader Episodios -->
+                        <div class="skeleton-card">
+                            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+                            <div class="p-4 space-y-2">
+                                <div class="skeleton h-3 w-1/4 rounded"></div>
+                                <div class="skeleton h-4 w-3/4 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+                            <div class="p-4 space-y-2">
+                                <div class="skeleton h-3 w-1/4 rounded"></div>
+                                <div class="skeleton h-4 w-3/4 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+                            <div class="p-4 space-y-2">
+                                <div class="skeleton h-3 w-1/4 rounded"></div>
+                                <div class="skeleton h-4 w-3/4 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+                            <div class="p-4 space-y-2">
+                                <div class="skeleton h-3 w-1/4 rounded"></div>
+                                <div class="skeleton h-4 w-3/4 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+                            <div class="p-4 space-y-2">
+                                <div class="skeleton h-3 w-1/4 rounded"></div>
+                                <div class="skeleton h-4 w-3/4 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-card">
+                            <div class="skeleton w-full" style="aspect-ratio:16/9"></div>
+                            <div class="p-4 space-y-2">
+                                <div class="skeleton h-3 w-1/4 rounded"></div>
+                                <div class="skeleton h-4 w-3/4 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección de Últimas Series Agregadas (Catálogo de 10) -->
+                    <div class="pt-6 space-y-6">
+                        <div class="flex items-center justify-between border-b border-dark-700 pb-3">
+                            <h3 class="text-xl sm:text-2xl font-bold flex items-center gap-3 text-white">
+                                <span class="w-2.5 h-6 bg-brand-500 rounded"></span>
+                                Catálogo de Series Agregadas
+                            </h3>
+                            <button onclick="showPage('directorio')" class="text-xs text-gray-400 hover:text-brand-accent font-semibold transition cursor-pointer">Ver todo el catálogo</button>
+                        </div>
+                        <div id="newAnimesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-card">
+                                <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                                <div class="p-3 space-y-2">
+                                    <div class="skeleton h-3 w-3/4 mx-auto rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 mx-auto rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA DERECHA: SIDEBAR -->
+                <div class="space-y-8">
+                    
+                    <!-- Ranking Top Semanal -->
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-4">
+                        <h4 class="text-lg font-bold border-b border-dark-700 pb-2 flex items-center gap-2.5 text-white">
+                            <i class="fa-solid fa-crown text-amber-400"></i> Top 10 Semanal
+                        </h4>
+                        <div id="topRanking" class="space-y-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-6 h-4 rounded shrink-0"></div>
+                                <div class="skeleton w-10 h-13 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-2/3 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Últimos Animes Agregados (Catálogo Clásico / Antiguos) -->
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-4">
+                        <h4 class="text-lg font-bold border-b border-dark-700 pb-2 text-white flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-brand-accent text-sm"></i> Último Anime
+                        </h4>
+                        <div id="sidebarOldestAnimes" class="space-y-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-10 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-10 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-10 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-10 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 rounded"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton w-10 rounded-md shrink-0" style="height:52px"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton h-3 w-full rounded"></div>
+                                    <div class="skeleton h-2 w-1/2 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= DIRECTORIO DE ANIME ================= -->
+        <div id="page-directorio" class="hidden space-y-8">
+            <div class="border-b border-dark-700 pb-5">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                    <span class="w-2.5 h-8 bg-brand-accent rounded"></span>
+                    Directorio de Anime
+                </h2>
+                <p class="text-gray-400 text-sm mt-1">Explora nuestro catálogo completo de series en alta definición de forma paginada.</p>
+            </div>
+
+            <!-- Buscador Integrado Directamente en el Directorio -->
+            <div class="relative w-full max-w-2xl mx-auto shadow-2xl">
+                <input type="text" id="directorySearchInput" oninput="applyFilters()" placeholder="Escribe el nombre del anime que buscas..." class="w-full bg-dark-800 border border-dark-700 text-base rounded-2xl py-4 pl-14 pr-6 focus:outline-none focus:border-brand-accent text-gray-200 placeholder-gray-400 transition shadow-inner">
+                <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+            </div>
+
+            <!-- Panel de Filtros Modernizado y Ampliado -->
+            <div class="bg-dark-800 border border-dark-700 rounded-2xl p-6 shadow-xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 items-end">
+                <!-- 1. FILTRO DE TIPO -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-clapperboard text-brand-accent text-xs"></i> Tipo
+                    </label>
+                    <select id="filterType" onchange="applyFilters()" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-3 text-sm text-gray-200 focus:outline-none focus:border-brand-accent transition cursor-pointer">
+                        <option value="Todos">Todos los Tipos</option>
+                        <option value="TV">TV / Serie</option>
+                        <option value="Película">Película</option>
+                        <option value="OVA">OVA</option>
+                        <option value="ONA">ONA</option>
+                        <option value="Especial">Especial</option>
+                    </select>
+                </div>
+
+                <!-- 2. FILTRO DE GÉNERO (Se llena dinámicamente para tener absolutamente todos los géneros) -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-tags text-brand-accent text-xs"></i> Género
+                    </label>
+                    <select id="filterGenre" onchange="applyFilters()" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-3 text-sm text-gray-200 focus:outline-none focus:border-brand-accent transition cursor-pointer">
+                        <!-- Las opciones se inyectan vía JS en la inicialización -->
+                    </select>
+                </div>
+
+                <!-- 3. FILTRO DE ESTADO -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-dot text-brand-accent text-[10px]"></i> Estado
+                    </label>
+                    <select id="filterStatus" onchange="applyFilters()" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-3 text-sm text-gray-200 focus:outline-none focus:border-brand-accent transition cursor-pointer">
+                        <option value="Todos">Todos los Estados</option>
+                        <option value="En Emisión">En Emisión</option>
+                        <option value="Finalizado">Finalizado</option>
+                    </select>
+                </div>
+
+                <!-- 4. FILTRO DE AÑO (Se llena dinámicamente con todos los años de existencia del anime) -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar text-brand-accent text-xs"></i> Año
+                    </label>
+                    <select id="filterYear" onchange="applyFilters()" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-3 text-sm text-gray-200 focus:outline-none focus:border-brand-accent transition cursor-pointer">
+                        <!-- Las opciones se inyectan vía JS en la inicialización -->
+                    </select>
+                </div>
+
+                <!-- 5. FILTRO DE ORDEN -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-down-a-z text-brand-accent text-xs"></i> Ordenar Por
+                    </label>
+                    <select id="filterOrder" onchange="applyFilters()" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-3 text-sm text-gray-200 focus:outline-none focus:border-brand-accent transition cursor-pointer">
+                        <option value="Nombre">Nombre (A-Z)</option>
+                        <option value="Rating">Mejor Calificados</option>
+                    </select>
+                </div>
+
+                <!-- 6. BOTÓN LIMPIAR -->
+                <button onclick="resetFilters()" class="w-full bg-dark-900 hover:bg-dark-700 border border-dark-700 text-gray-300 font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i> Limpiar Filtros
+                </button>
+            </div>
+
+            <!-- Resultados Directorio -->
+            <div id="directoryResults" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton w-full" style="aspect-ratio:3/4"></div>
+                    <div class="p-3 space-y-2">
+                        <div class="skeleton h-3 w-3/4 rounded"></div>
+                        <div class="skeleton h-2 w-1/2 rounded"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles de Paginación Avanzada Estilo Imagen (Centrados y Ultra Elegantes) -->
+            <div class="flex flex-col items-center justify-center gap-4 pt-8 border-t border-dark-700/60 w-full">
+                <!-- Contenedor Principal de la Paginación -->
+                <div id="directoryPagination" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                    <!-- Botones inyectados dinámicamente -->
+                </div>
+                <!-- Botón de Total Acumulado Centralizado -->
+                <div id="directoryPaginationTotal" class="hidden">
+                    <!-- Inyectado dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= DETALLE/INFORMACION DEL ANIME ================= -->
+        <div id="page-detalles" class="hidden space-y-8">
+            <!-- Breadcrumb de Navegación -->
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-dark-800 via-dark-800 to-brand-900/30 border border-dark-700 rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 text-sm overflow-hidden">
+                <button onclick="showPage('home')" class="text-gray-400 hover:text-brand-accent transition bg-transparent border-none outline-none cursor-pointer shrink-0" aria-label="Inicio">
+                    <i class="fa-solid fa-house text-base"></i>
+                </button>
+                <i class="fa-solid fa-chevron-right text-gray-600 text-[9px] shrink-0"></i>
+                <span id="breadcrumbDetallesTitle" class="text-white font-bold truncate">Cargando...</span>
+            </nav>
+
+            <!-- SKELETON: Ficha del anime (visible mientras carga) -->
+            <div id="skeleton-detalles" class="relative rounded-3xl overflow-hidden bg-dark-800 border border-dark-700 shadow-2xl">
+                <div class="relative p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 items-start">
+                    <div class="w-48 sm:w-64 aspect-[3/4] rounded-2xl skeleton shrink-0 mx-auto md:mx-0"></div>
+                    <div class="flex-1 space-y-4 w-full">
+                        <div class="flex gap-2">
+                            <div class="skeleton h-6 w-12 rounded-full"></div>
+                            <div class="skeleton h-6 w-20 rounded-full"></div>
+                            <div class="skeleton h-6 w-10 rounded-full"></div>
+                        </div>
+                        <div class="skeleton h-8 w-3/4 rounded-xl"></div>
+                        <div class="flex gap-2 flex-wrap">
+                            <div class="skeleton h-6 w-16 rounded-full"></div>
+                            <div class="skeleton h-6 w-20 rounded-full"></div>
+                            <div class="skeleton h-6 w-14 rounded-full"></div>
+                        </div>
+                        <div class="space-y-2 pt-2">
+                            <div class="skeleton h-4 w-full rounded"></div>
+                            <div class="skeleton h-4 w-full rounded"></div>
+                            <div class="skeleton h-4 w-5/6 rounded"></div>
+                            <div class="skeleton h-4 w-4/6 rounded"></div>
+                        </div>
+                        <div class="pt-4 grid grid-cols-2 gap-4">
+                            <div class="space-y-1"><div class="skeleton h-3 w-24 rounded"></div><div class="skeleton h-5 w-32 rounded"></div></div>
+                            <div class="space-y-1"><div class="skeleton h-3 w-24 rounded"></div><div class="skeleton h-5 w-20 rounded"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SKELETON: Grid de episodios -->
+            <div id="skeleton-episodios" class="space-y-4">
+                <div class="skeleton h-7 w-56 rounded-xl"></div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                    <div class="skeleton h-14 rounded-xl"></div>
+                </div>
+            </div>
+
+            <!-- Banner superior y Ficha Técnica (oculto hasta que carga) -->
+            <div id="contenido-detalles" class="hidden space-y-8">
+                <div class="relative rounded-3xl overflow-hidden bg-dark-800 border border-dark-700 shadow-2xl">
+                    <div class="relative p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row gap-8 items-start">
+                        <!-- Póster Fijo -->
+                        <div class="w-48 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-dark-700 shrink-0 mx-auto md:mx-0 bg-dark-900">
+                            <img id="animeDetailsImg" src="" alt="Portada" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Información Textual -->
+                        <div class="flex-1 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="animeDetailsType" class="bg-brand-accent text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">TV</span>
+                                <span id="animeDetailsStatus" class="bg-dark-900 border border-dark-700 text-gray-300 text-xs font-semibold px-3 py-1 rounded-full">En Emisión</span>
+                                <span id="animeDetailsYear" class="text-sm text-gray-400">2026</span>
+                                <span class="text-gray-600">•</span>
+                                <span class="text-amber-400 font-bold text-sm flex items-center gap-1"><i class="fa-solid fa-star"></i> <span id="animeDetailsRating">4.9</span></span>
+                            </div>
+
+                            <h2 id="animeDetailsTitle" class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">Nombre del Anime</h2>
+                            
+                            <!-- Lista de Géneros -->
+                            <div id="animeDetailsGenres" class="flex flex-wrap gap-2 pt-1">
+                                <!-- Inyectado dinámicamente -->
+                            </div>
+
+                            <div class="pt-2">
+                                <h4 class="text-sm font-bold text-gray-200 mb-1.5 uppercase tracking-wide">Sinopsis</h4>
+                                <p id="animeDetailsSinopsis" class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-4xl">
+                                    Descripción completa del anime seleccionado...
+                                </p>
+                            </div>
+
+                            <!-- Info del Estudio -->
+                            <div class="pt-4 border-t border-dark-700/60 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+                                <div>
+                                    <span class="text-gray-500 block">Estudio de Animación</span>
+                                    <span id="animeDetailsStudio" class="font-bold text-gray-200">Ufotable</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-500 block">Total Episodios</span>
+                                    <span id="animeDetailsTotalEps" class="font-bold text-gray-200">12 / 12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listado de Episodios con Filtros Integrados -->
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-dark-700 pb-3 gap-4">
+                        <h3 class="text-xl sm:text-2xl font-bold flex items-center gap-3 text-white">
+                            <span class="w-2.5 h-6 bg-brand-accent rounded"></span>
+                            Episodios Disponibles
+                        </h3>
+                        
+                        <!-- Controles para buscar y ordenar capítulos -->
+                        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                            <!-- Buscador Interno de Episodios -->
+                            <div class="relative flex-1 sm:flex-initial w-full sm:w-64">
+                                <input type="text" id="episodeSearchInput" oninput="filterEpisodes()" placeholder="Buscar capítulo (ej: 12)..." class="w-full bg-dark-800 border border-dark-700 text-xs sm:text-sm rounded-xl py-2 pl-9 pr-4 focus:outline-none focus:border-brand-accent text-gray-200 placeholder-gray-400 transition">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                            </div>
+                            
+                            <!-- Botón para Invertir el Orden con Flechas Arriba/Abajo -->
+                            <button onclick="toggleEpisodeOrder()" id="episodeOrderBtn" class="bg-dark-800 hover:bg-dark-700 border border-dark-700 text-gray-300 font-bold px-3 py-2 rounded-xl transition text-xs flex items-center gap-2 cursor-pointer whitespace-nowrap">
+                                <span id="episodeOrderText">Últimos primero</span>
+                                <i id="episodeOrderIcon" class="fa-solid fa-arrow-down-short-wide"></i>
+                            </button>
+                            
+                            <span id="episodeCounterBadge" class="bg-dark-800 border border-dark-700 text-xs px-3 py-2 rounded-full font-semibold text-gray-400 shrink-0">Total: 0 caps</span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de Botones de Episodios -->
+                    <div id="detailsEpisodesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <!-- Botones de capítulos inyectados aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= REPRODUCTOR DE VIDEO & DETALLE DE EPISODIO ================= -->
+        <div id="page-reproductor" class="hidden space-y-8">
+            <!-- Breadcrumb de Navegación -->
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-dark-800 via-dark-800 to-brand-900/30 border border-dark-700 rounded-2xl px-4 sm:px-5 py-3 sm:py-3.5 text-sm overflow-hidden">
+                <button onclick="showPage('home')" class="text-gray-400 hover:text-brand-accent transition bg-transparent border-none outline-none cursor-pointer shrink-0" aria-label="Inicio">
+                    <i class="fa-solid fa-house text-base"></i>
+                </button>
+                <i class="fa-solid fa-chevron-right text-gray-600 text-[9px] shrink-0"></i>
+                <span id="breadcrumbAnime" class="text-gray-400 hover:text-brand-accent transition truncate max-w-[120px] sm:max-w-[320px] cursor-pointer">Anime</span>
+                <i class="fa-solid fa-chevron-right text-gray-600 text-[9px] shrink-0"></i>
+                <span id="breadcrumbEp" class="text-white font-bold shrink-0">Episodio 1</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Columna Central: Video, Servidores -->
+                <div class="lg:col-span-2 space-y-6">
+
+                    <!-- SKELETON del reproductor (visible mientras carga) -->
+                    <div id="skeleton-reproductor" class="space-y-4">
+                        <div class="skeleton h-7 w-2/3 rounded-xl"></div>
+                        <div class="skeleton w-full rounded-2xl" style="aspect-ratio:16/9;"></div>
+                        <!-- Skeleton servidores -->
+                        <div class="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden">
+                            <div class="flex border-b border-dark-700">
+                                <div class="flex-1 p-3"><div class="skeleton h-6 w-28 rounded-lg mx-auto"></div></div>
+                                <div class="flex-1 p-3"><div class="skeleton h-6 w-28 rounded-lg mx-auto"></div></div>
+                            </div>
+                            <div class="p-4 flex flex-wrap gap-3">
+                                <div class="skeleton h-9 w-28 rounded-xl"></div>
+                                <div class="skeleton h-9 w-24 rounded-xl"></div>
+                                <div class="skeleton h-9 w-32 rounded-xl"></div>
+                            </div>
+                        </div>
+                        <!-- Skeleton nav episodios -->
+                        <div class="bg-dark-800 border border-dark-700 rounded-2xl p-4 flex items-center justify-between">
+                            <div class="skeleton h-10 w-28 rounded-xl"></div>
+                            <div class="skeleton h-6 w-32 rounded-lg"></div>
+                            <div class="skeleton h-10 w-28 rounded-xl"></div>
+                        </div>
+                        <!-- Skeleton lista episodios -->
+                        <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-4">
+                            <div class="skeleton h-6 w-48 rounded-lg"></div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                                <div class="skeleton h-10 rounded-lg"></div>
+                                <div class="skeleton h-10 rounded-lg"></div>
+                                <div class="skeleton h-10 rounded-lg"></div>
+                                <div class="skeleton h-10 rounded-lg"></div>
+                                <div class="skeleton h-10 rounded-lg"></div>
+                                <div class="skeleton h-10 rounded-lg"></div>
+                                <div class="skeleton h-10 rounded-lg"></div>
+                                <div class="skeleton h-10 rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTENIDO REAL del reproductor (oculto hasta que carga) -->
+                    <div id="contenido-reproductor" class="hidden space-y-6">
+                    
+                    <!-- Titulo del Episodio -->
+                    <div>
+                        <h2 id="videoTitle" class="text-xl sm:text-2xl font-bold text-white leading-tight">Nombre del Anime - Episodio X</h2>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Si experimentas cortes o lentitud en el video, por favor cambia de servidor de reproducción.</p>
+                    </div>
+
+                    <!-- Contenedor del Reproductor -->
+                    <div class="relative bg-black rounded-2xl overflow-hidden border border-dark-700 shadow-2xl" style="aspect-ratio:16/9;">
+                        <!-- Pantalla de espera -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center bg-zinc-950 gap-4 cursor-pointer" id="videoPlaceholder" onclick="playFirstServer()">
+                            <div class="w-20 h-20 rounded-full bg-brand-accent/20 border-2 border-brand-accent flex items-center justify-center">
+                                <i class="fa-solid fa-play text-brand-accent text-3xl ml-1"></i>
+                            </div>
+                            <p class="text-base font-semibold text-gray-200">Reproducir episodio</p>
+                            <span class="text-xs text-gray-500">Haz clic aquí o elige un servidor abajo</span>
+                        </div>
+                        <!-- iframe -->
+                        <iframe id="mainIframe"
+                            src=""
+                            class="w-full h-full hidden"
+                            allowfullscreen
+                            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                            referrerpolicy="no-referrer"
+                            scrolling="no"
+                            style="border:none;width:100%;height:100%;">
+                        </iframe>
+                    </div>
+
+                    <!-- Selector de Idioma + Servidores -->
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden">
+                        <!-- Pestañas de Idioma -->
+                        <div class="flex border-b border-dark-700" id="tabs-container">
+                            <button id="tab-latino" onclick="switchLang('latino')"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold transition border-b-2 border-brand-accent text-brand-accent bg-brand-accent/10 cursor-pointer">
+                                <span class="text-base">🇲🇽</span> Español Latino
+                            </button>
+                            <button id="tab-sub" onclick="switchLang('sub')"
+                                class="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition border-b-2 border-transparent text-gray-400 hover:text-white cursor-pointer">
+                                <span class="text-base"> 🇯🇵</span> Sub. Español
+                            </button>
+                        </div>
+
+                        <!-- Servidores Latino -->
+                        <div id="servers-latino" class="p-4 flex flex-wrap items-center gap-3">
+                            <span class="text-xs text-gray-500 italic">Selecciona un episodio para ver los servidores</span>
+                        </div>
+
+                        <!-- Servidores Sub Español -->
+                        <div id="servers-sub" class="hidden p-4 flex flex-wrap items-center gap-3">
+                            <span class="text-xs text-gray-500 italic">Selecciona un episodio para ver los servidores</span>
+                        </div>
+                    </div>
+
+                    <!-- Controles de navegación de Episodios -->
+                    <div class="flex items-center justify-between bg-dark-800 border border-dark-700 rounded-2xl p-4">
+                        <button id="prevEpBtn" class="bg-dark-900 hover:bg-dark-700 text-white font-semibold px-4 py-2.5 rounded-xl border border-dark-700 text-sm transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-chevron-left text-xs"></i> Anterior
+                        </button>
+                        <button onclick="goBackToAnimeDetails()" class="text-gray-400 hover:text-white flex items-center gap-1.5 text-sm font-medium transition cursor-pointer">
+                            <i class="fa-solid fa-list"></i> Lista de Episodios
+                        </button>
+                        <button id="nextEpBtn" class="bg-brand-accent hover:bg-brand-accent/90 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition flex items-center gap-2 cursor-pointer">
+                            Siguiente <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Lista Rápida de Episodios Abajo del Reproductor -->
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-4">
+                        <h4 class="text-lg font-bold border-b border-dark-700 pb-2 text-white">Todos los Episodios de esta Serie</h4>
+                        <div id="playerEpisodesGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                            <!-- Botones Rápidos de capítulos del mismo Anime -->
+                        </div>
+                    </div>
+
+                    <!-- ========================================================================= -->
+                    <!-- NUEVA SECCIÓN DE COMENTARIOS PROPIA INTEGRADA CON FIREBASE AUTH & FIRESTORE -->
+                    <!-- ========================================================================= -->
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-6 shadow-xl">
+                        <div class="flex items-center justify-between border-b border-dark-700 pb-3">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2.5">
+                                <i class="fa-solid fa-comments text-brand-accent"></i> 
+                                Comentarios de la Comunidad
+                            </h3>
+                            <span id="commentsCount" class="bg-dark-900 border border-dark-700 text-xs px-3 py-1 rounded-full text-gray-400 font-semibold">0 comentarios</span>
+                        </div>
+
+                        <!-- PANEL DE AUTENTICACIÓN FIREBASE (GOOGLE Y CORREO) -->
+                        <div id="firebase-auth-box" class="bg-dark-900/40 border border-dark-700 p-4 rounded-xl space-y-4">
+                            <!-- Estado Desconectado (Opciones de login) -->
+                            <div id="auth-logged-out" class="space-y-4 text-center">
+                                <p class="text-xs text-gray-400">Inicia sesión con tu cuenta para poder escribir comentarios.</p>
+                                
+                                <div id="auth-buttons-group" class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                                    <!-- Botón Google -->
+                                    <button onclick="loginConGoogle()" class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-white text-gray-800 hover:bg-gray-100 font-bold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer active:scale-95 shadow-lg shadow-white/5">
+                                        <img src="https://img.icons8.com/color/16/000000/google-logo.png" alt="Google logo"/>
+                                        Iniciar con Google
+                                    </button>
+                                    
+                                    <!-- Botón alternar Correo -->
+                                    <button onclick="toggleAuthMode('email')" class="w-full sm:w-auto bg-brand-accent hover:bg-brand-accent/95 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer flex items-center justify-center gap-2 active:scale-95">
+                                        <i class="fa-solid fa-envelope"></i> Iniciar con Correo
+                                    </button>
+                                </div>
+
+                                <!-- Formulario Correo/Contraseña (oculto por defecto) -->
+                                <div id="email-auth-form" class="hidden max-w-sm mx-auto p-4 bg-dark-800 border border-dark-700 rounded-xl space-y-3 text-left">
+                                    <h4 id="email-auth-title" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Iniciar Sesión</h4>
+                                    
+                                    <div class="space-y-2">
+                                        <input type="email" id="auth-email" placeholder="Correo electrónico" class="w-full bg-dark-900 border border-dark-700 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-brand-accent">
+                                        <input type="password" id="auth-password" placeholder="Contraseña" class="w-full bg-dark-900 border border-dark-700 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-brand-accent">
+                                    </div>
+
+                                    <div class="flex gap-2 pt-1">
+                                        <button onclick="loginConEmail()" class="flex-1 bg-brand-accent hover:bg-brand-accent/90 text-white font-bold py-2 rounded-lg text-xs transition cursor-pointer active:scale-95">Entrar</button>
+                                        <button onclick="registrarConEmail()" class="flex-1 bg-dark-900 hover:bg-dark-700 text-gray-300 border border-dark-700 py-2 rounded-lg text-xs transition cursor-pointer active:scale-95">Registrarse</button>
+                                    </div>
+                                    <button onclick="toggleAuthMode('buttons')" class="text-[10px] text-gray-500 hover:underline block text-center w-full pt-1">Volver</button>
+                                </div>
+
+                                <!-- Mensaje de error interno de login (Se usa también para alertas de Google Login) -->
+                                <div id="email-auth-error" class="hidden p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold text-center transition"></div>
+                            </div>
+
+                            <!-- Estado Conectado (Muestra datos del usuario) -->
+                            <div id="auth-logged-in" class="hidden flex items-center justify-between flex-wrap gap-4">
+                                <div class="flex items-center gap-3">
+                                    <!-- Avatar del usuario o letra por defecto -->
+                                    <div id="user-avatar" class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center font-extrabold text-white select-none uppercase text-sm border border-brand-accent/40 shadow-lg shadow-brand-accent/20">
+                                        U
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p id="user-display-name" class="text-xs sm:text-sm font-bold text-gray-100 truncate">Nombre de usuario</p>
+                                        <p id="user-email" class="text-[10px] text-gray-500 truncate">correo@ejemplo.com</p>
+                                    </div>
+                                </div>
+                                <button onclick="logoutFirebase()" class="bg-dark-900 hover:bg-rose-950/20 hover:text-rose-400 border border-dark-700 text-gray-400 font-bold px-3 py-2 rounded-xl text-[10px] sm:text-xs transition cursor-pointer active:scale-95">
+                                    Cerrar Sesión <i class="fa-solid fa-right-from-bracket ml-1.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Formulario para publicar comentario (Se habilita solo al logearse) -->
+                        <form id="commentForm" onsubmit="enviarComentarioFirebase(event)" class="space-y-3 hidden">
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold text-gray-400 uppercase tracking-wide">Escribe tu opinión</label>
+                                <textarea id="commentText" required rows="3" placeholder="¿Qué te pareció este episodio? Recuerda respetar a los demás..." class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-gray-200 focus:outline-none focus:border-brand-accent resize-none transition"></textarea>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div id="commentErrorMsg" class="hidden text-xs text-rose-500 font-semibold"></div>
+                                <button type="submit" id="commentSubmitBtn" class="bg-brand-accent hover:bg-brand-accent/90 text-white font-bold px-6 py-2.5 rounded-xl transition cursor-pointer text-xs flex items-center gap-2 ml-auto shadow-md shadow-brand-accent/20 active:scale-95">
+                                    <span>Publicar Comentario</span> 
+                                    <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Lista de Comentarios del Capítulo -->
+                        <div id="commentsList" class="space-y-4 pt-2 max-h-[500px] overflow-y-auto pr-1">
+                            <!-- Los comentarios se inyectarán aquí -->
+                        </div>
+                    </div>
+                    <!-- ========================================================================= -->
+
+                    </div><!-- /contenido-reproductor -->
+                </div>
+
+                <!-- Columna Lateral: Solo Animes Recomendados -->
+                <div class="space-y-6">
+                    
+                    <!-- SKELETON sidebar -->
+                    <div id="skeleton-sidebar" class="bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-4">
+                        <div class="skeleton h-5 w-36 rounded-lg"></div>
+                        <div class="space-y-3">
+                            <div class="flex gap-3">
+                                <div class="skeleton w-16 rounded-lg shrink-0" style="aspect-ratio:3/4"></div>
+                                <div class="flex-1 space-y-2 pt-1"><div class="skeleton h-4 w-full rounded"></div><div class="skeleton h-3 w-2/3 rounded"></div></div>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="skeleton w-16 rounded-lg shrink-0" style="aspect-ratio:3/4"></div>
+                                <div class="flex-1 space-y-2 pt-1"><div class="skeleton h-4 w-full rounded"></div><div class="skeleton h-3 w-2/3 rounded"></div></div>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="skeleton w-16 rounded-lg shrink-0" style="aspect-ratio:3/4"></div>
+                                <div class="flex-1 space-y-2 pt-1"><div class="skeleton h-4 w-full rounded"></div><div class="skeleton h-3 w-2/3 rounded"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ficha Técnica Rápida -->
+                    <div class="hidden bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-3">
+                        <h3 id="playerAnimeTitle" class="text-lg font-bold text-white leading-snug">Título de Anime</h3>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="bg-brand-accent/20 text-brand-accent font-bold px-2.5 py-1 rounded-lg border border-brand-accent/30" id="playerAnimeType">TV</span>
+                            <span class="bg-dark-900 text-gray-300 px-2.5 py-1 rounded-lg border border-dark-700" id="playerAnimeYear">2026</span>
+                            <span class="bg-dark-900 text-gray-300 px-2.5 py-1 rounded-lg border border-dark-700" id="playerAnimeStatus">En Emisión</span>
+                        </div>
+                        <p id="playerAnimeSinopsis" class="text-sm text-gray-400 leading-relaxed line-clamp-4">
+                            Sinopsis del anime...
+                        </p>
+                        <img id="playerAnimeImg" src="" alt="" class="hidden">
+                    </div>
+
+                    <!-- Recomendaciones -->
+                    <div id="contenido-sidebar" class="hidden bg-dark-800 border border-dark-700 rounded-2xl p-5 space-y-4">
+                        <h4 class="text-base font-bold border-b border-dark-700 pb-2 text-white">Animes Recomendados</h4>
+                        <div id="recommendedAnimes" class="space-y-3">
+                            <!-- Animes recomendados aleatorios -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= SECCIÓN LEGAL: TÉRMINOS DE SERVICIO ================= -->
+        <div id="page-terms" class="hidden space-y-6">
+            <button onclick="goBack()" class="flex items-center gap-2 text-gray-400 hover:text-brand-accent transition text-sm font-semibold cursor-pointer">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
+            </button>
+            <div class="bg-dark-800 border border-dark-700 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6 max-w-4xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white border-b border-dark-700 pb-4">Términos de Servicio</h2>
+                <p class="text-xs text-gray-500">Última actualización: 12 de junio de 2026</p>
+                <div class="space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+                    <p>Bienvenido a <strong>AnimeLatinox</strong>. Al acceder y utilizar este sitio web, usted acepta cumplir y estar sujeto a los siguientes términos y condiciones de uso.</p>
+                    
+                    <h3 class="text-lg font-bold text-white pt-2">1. Aceptación de los Términos</h3>
+                    <p>El uso de AnimeLatinox constituye su aceptación incondicional de estos términos. Si no está de acuerdo con alguna parte de estos términos, por favor, no utilice nuestro sitio web.</p>
+
+                    <h3 class="text-lg font-bold text-white pt-2">2. Naturaleza del Servicio</h3>
+                    <p>AnimeLatinox es un agregador e indexador de enlaces de video de anime que se encuentran alojados externamente en servidores de terceros ajenos a nuestro control. El sitio funciona estrictamente como una herramienta de demostración interactiva sin fines comerciales directos.</p>
+
+                    <h3 class="text-lg font-bold text-white pt-2">3. Exclusión de Responsabilidad</h3>
+                    <p>AnimeLatinox no almacena, edita, sube ni reproduce de forma directa ningún archivo multimedia en sus propios servidores. No asumimos responsabilidad por la legalidad, el contenido, las políticas de privacidad o el funcionamiento de los servidores de almacenamiento de terceros.</p>
+
+                    <h3 class="text-lg font-bold text-white pt-2">4. Modificaciones del Servicio</h3>
+                    <p>Nos reservamos el derecho de modificar, suspendero discontinuar cualquier aspecto del portal en cualquier momento sin previo aviso.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SECCIÓN LEGAL: POLÍTICA DE PRIVACIDAD ================= -->
+        <div id="page-privacy" class="hidden space-y-6">
+            <button onclick="goBack()" class="flex items-center gap-2 text-gray-400 hover:text-brand-accent transition text-sm font-semibold cursor-pointer">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
+            </button>
+            <div class="bg-dark-800 border border-dark-700 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6 max-w-4xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white border-b border-dark-700 pb-4">Política de Privacidad</h2>
+                <p class="text-xs text-gray-500">Última actualización: 12 de junio de 2026</p>
+                <div class="space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+                    <p>En <strong>AnimeLatinox</strong>, valoramos su privacidad. Esta Política de Privacidad describe cómo se gestiona y protege la información recopilada en nuestro portal.</p>
+                    
+                    <h3 class="text-lg font-bold text-white pt-2">1. Información Recopilada</h3>
+                    <p>AnimeLatinox es un sitio web de libre acceso que no requiere registro de cuenta ni recopila datos personales sensibles como nombres, correos electrónicos o números telefónicos para el uso ordinario de la plataforma.</p>
+
+                    <h3 class="text-lg font-bold text-white pt-2">2. Archivos de Registro y Cookies</h3>
+                    <p>Al igual que la mayoría de los sitios web, AnimeLatinox puede utilizar cookies técnicas necesarias para el almacenamiento interno del estado de la aplicación (como recordar el volumen de reproducción o el último capítulo seleccionado) y cookies analíticas para medir el tráfico general de forma totalmente anónina.</p>
+
+                    <h3 class="text-lg font-bold text-white pt-2">3. Enlaces a Terceros</h3>
+                    <p>Nuestra web contiene enlaces a reproductores externos. Tenga en cuenta que al hacer clic en estos enlaces de terceros, se rige bajo las políticas de privacidad y uso de cookies de dichos sitios externos ajenos a AnimeLatinox.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SECCIÓN LEGAL: DMCA / CONTACTO ================= -->
+        <div id="page-dmca" class="hidden space-y-6">
+            <button onclick="goBack()" class="flex items-center gap-2 text-gray-400 hover:text-brand-accent transition text-sm font-semibold cursor-pointer">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Inicio
+            </button>
+            <div class="bg-dark-800 border border-dark-700 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 max-w-4xl mx-auto">
+                
+                <div class="space-y-4">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white border-b border-dark-700 pb-4">DMCA / Notificación de Retiro</h2>
+                    <p class="text-xs text-gray-500">AnimeLatinox cumple con las leyes de propiedad intelectual.</p>
+                    <div class="space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+                        <p><strong>AnimeLatinox</strong> funciona como un motor de indexación de enlaces que se encuentran esparcidos en la red y disponibles de forma pública. Ninguno de los videos reproducidos en el portal se encuentra alojado localmente en nuestros servidores.</p>
+                        <p>Si usted es el titular de los derechos de autor de algún contenido indexado y desea solicitar su retiro de nuestra lista de enlaces, puede enviarnos una solicitud formal. Retiraremos el enlace de indexación inmediatamente tras verificar la autenticidad de la reclamación.</p>
+                    </div>
+                </div>
+
+                <!-- Formulario de Contacto Real Integrado -->
+                <div class="border-t border-dark-700/60 pt-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-brand-accent"></i> Formulario de Contacto Legal
+                    </h3>
+                    <form id="dmcaContactForm" onsubmit="handleDmcaSubmit(event)" class="space-y-4 text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-xs font-semibold text-gray-400 uppercase">Nombre Completo</label>
+                                <input type="text" required id="dmcaName" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-gray-200 focus:outline-none focus:border-brand-accent">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-xs font-semibold text-gray-400 uppercase">Correo Electrónico</label>
+                                <input type="email" required id="dmcaEmail" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-gray-200 focus:outline-none focus:border-brand-accent">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-gray-400 uppercase">Enlace del Anime indexado en AnimeLatinox</label>
+                            <input type="url" placeholder="https://www.animelatinox.net/anime/nombre-anime" required id="dmcaUrl" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-gray-200 focus:outline-none focus:border-brand-accent">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-gray-400 uppercase">Mensaje o Prueba de Titularidad</label>
+                            <textarea rows="4" placeholder="Escriba aquí los detalles de la solicitud o su reclamo legal..." required id="dmcaMessage" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-gray-200 focus:outline-none focus:border-brand-accent resize-none"></textarea>
+                        </div>
+                        
+                        <!-- Mensaje de Éxito Temporal (No alert) -->
+                        <div id="formSuccessMsg" class="hidden bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-xl font-medium text-xs sm:text-sm">
+                            ¡Solicitud enviada con éxito! Revisaremos su reclamación e información de titularidad en un plazo de 24 a 48 horas laborales.
+                        </div>
+
+                        <button type="submit" class="bg-brand-accent hover:bg-brand-accent/90 text-white font-bold px-6 py-3 rounded-xl transition cursor-pointer flex items-center gap-2">
+                            Enviar Solicitud <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark-800 border-t border-dark-700 py-10 mt-16 text-sm text-gray-400 font-medium">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-dark-700 pb-8">
+                <!-- Logo con SVG Personalizado en el Footer (Sin deformaciones) -->
+                <button onclick="showPage('home')" class="flex items-center gap-3 bg-transparent border-none cursor-pointer">
+                    <div class="w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg overflow-hidden flex items-center justify-center bg-dark-900 border border-brand-accent/40 shrink-0 aspect-square">
+                        <svg class="w-6 h-6 min-w-[24px] min-h-[24px] text-brand-accent aspect-square shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGradFoot" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38bdf8" />
+                                    <stop offset="100%" stop-color="#1a73e8" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M25 15 V85" stroke="url(#logoGradFoot)" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M28 50 L75 15" stroke="url(#logoGradFoot)" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M42 42 L72 75" stroke="url(#logoGradFoot)" stroke-width="12" stroke-linecap="round"/>
+                            <polygon points="68,66 84,75 68,84" fill="#38bdf8" />
+                        </svg>
+                    </div>
+                    <span class="text-lg font-extrabold tracking-wider text-white">
+                        ANIME<span class="text-brand-accent">LATINOX</span>
+                    </span>
+                </button>
+                <!-- Links rápidos vinculados a páginas dedicadas funcionales -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm">
+                    <button onclick="showPage('home')" class="hover:text-brand-accent transition cursor-pointer bg-transparent border-none text-gray-400">Inicio</button>
+                    <button onclick="showPage('directorio')" class="hover:text-brand-accent transition cursor-pointer bg-transparent border-none text-gray-400">Directorio</button>
+                    <button onclick="showPage('terms')" class="hover:text-brand-accent transition cursor-pointer bg-transparent border-none text-gray-400">Términos de Servicio</button>
+                    <button onclick="showPage('privacy')" class="hover:text-brand-accent transition cursor-pointer bg-transparent border-none text-gray-400">Política de Privacidad</button>
+                    <button onclick="showPage('dmca')" class="hover:text-brand-accent transition cursor-pointer bg-transparent border-none text-gray-400">DMCA / Contacto</button>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 text-center sm:text-left">
+                <p>Ningún video se encuentra alojado en nuestros servidores. AnimeLatinox es una demostración interactiva.</p>
+                <p>© 2026 AnimeLatinox. Creado con amor por la cultura Anime.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DE LÓGICA INTERACTIVA DE ANIME CON MODULOS FIREBASE -->
+    <script src="/js/firebase.js"></script>
+    <script src="/js/data.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/router.js"></script>
+    <script src="/js/home.js"></script>
+    <script src="/js/directorio.js"></script>
+    <script src="/js/anime-details.js"></script>
+    <script src="/js/player.js"></script>
+    <script src="/js/ui-misc.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/comments.js"></script>
+    <script src="/js/main.js"></script>
+
+<script src="https://pl29269194.effectivecpmnetwork.com/22/ad/a0/22ada0566509431f58f10840b541bd85.js"></script>
+
+</body>
+</html>
