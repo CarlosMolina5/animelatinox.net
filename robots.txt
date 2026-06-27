@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Evitar que Google indexe rutas del reproductor de video
+# (no aportan SEO útil y pueden causar contenido duplicado)
+Disallow: /ver/
+
+Sitemap: https://www.animelatinox.net/sitemap.xml
